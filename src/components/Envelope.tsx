@@ -40,14 +40,14 @@ export default function Envelope({ onOpen, guestName }: EnvelopeProps) {
           handleSwipeUp();
         }
       }}
-      className="min-h-screen flex flex-col items-center justify-center bg-[#0D2B1F] select-none relative overflow-hidden touch-none"
+      className="min-h-screen flex flex-col items-center justify-center bg-[#3D0814] select-none relative overflow-hidden touch-none"
     >
       <div className="w-full h-full absolute inset-0 flex items-center justify-center max-w-[430px] mx-auto">
         
         {/* Intro Video */}
         <video
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${phase === "intro" ? "opacity-100 z-20" : "opacity-0 z-0"}`}
-          src="/inro.mp4"
+          src="/bg-intro.mp4"
           autoPlay
           playsInline
           muted
@@ -58,7 +58,7 @@ export default function Envelope({ onOpen, guestName }: EnvelopeProps) {
         <video
           ref={openVideoRef}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${phase !== "intro" ? "opacity-100 z-10" : "opacity-0 z-0"}`}
-          src="/envilopOpen.mp4"
+          src="/bg-open.mp4"
           playsInline
           muted
           onEnded={handleVideoEnded}

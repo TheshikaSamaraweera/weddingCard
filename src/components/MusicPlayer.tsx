@@ -63,18 +63,18 @@ export default function MusicPlayer() {
         {playing && (
           <>
             <motion.div
-              className="absolute w-12 h-12 rounded-full bg-[#1F4A3A]/30"
+              className="absolute w-12 h-12 rounded-full bg-[#7A1B2E]/30"
               animate={{ scale: [1, 2.2], opacity: [0.8, 0] }}
               transition={{ repeat: Infinity, duration: 2, ease: "easeOut" }}
             />
             <motion.div
-              className="absolute w-12 h-12 rounded-full bg-[#C9A66B]/20"
+              className="absolute w-12 h-12 rounded-full bg-[#C9A24F]/20"
               animate={{ scale: [1, 1.6], opacity: [0.6, 0] }}
               transition={{ repeat: Infinity, duration: 2, ease: "easeOut", delay: 0.6 }}
             />
             {/* Soft pulse glow */}
             <motion.div
-              className="absolute w-12 h-12 rounded-full bg-[#1F4A3A]/20"
+              className="absolute w-12 h-12 rounded-full bg-[#7A1B2E]/20"
               animate={{ scale: [1, 1.2, 1] }}
               transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
             />
@@ -90,7 +90,7 @@ export default function MusicPlayer() {
           transition={{ type: "spring", stiffness: 260, damping: 20, delay: 1 }}
           className="relative w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 cursor-pointer"
           style={{
-            background: "linear-gradient(135deg, #1F4A3A, #123326)",
+            background: "linear-gradient(135deg, #7A1B2E, #5A0F1F)",
             boxShadow: "0 4px 15px rgba(201, 166, 107, 0.4)",
           }}
           aria-label={playing ? "Pause music" : "Play music"}

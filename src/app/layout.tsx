@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cinzel, Cormorant_Garamond } from "next/font/google";
+import { invitationData } from "@/types/invitation";
 import "./globals.css";
 
 const cinzel = Cinzel({
@@ -17,10 +18,11 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const { groom, bride } = invitationData;
+
 export const metadata: Metadata = {
-  title: "Muditha & Maheli - Wedding Invitation",
-  description:
-    "Together with their families, Muditha and Maheli joyfully invite you to celebrate our wedding on Monday, 20th July 2026 at Manora Heritage, Jasmine Hall, Dambadeniya.",
+  title: `${groom} & ${bride} - Wedding Invitation`,
+  description: `Together with their families, ${groom} and ${bride} joyfully invite you to celebrate their wedding.`,
 };
 
 export default function RootLayout({

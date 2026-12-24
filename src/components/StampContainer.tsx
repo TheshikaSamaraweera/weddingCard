@@ -30,7 +30,7 @@ export default function StampContainer({
         <div className="stamp-card relative p-7 overflow-hidden">
           {/* Corner ornaments */}
           <motion.div
-            className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#1F4A3A] opacity-60"
+            className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#7A1B2E] opacity-60"
             aria-hidden="true"
             initial={{ x: -10, y: -10, opacity: 0 }}
             whileInView={{ x: 0, y: 0, opacity: 0.6 }}
@@ -38,7 +38,7 @@ export default function StampContainer({
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           />
           <motion.div
-            className="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-[#1F4A3A] opacity-60"
+            className="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-[#7A1B2E] opacity-60"
             aria-hidden="true"
             initial={{ x: 10, y: -10, opacity: 0 }}
             whileInView={{ x: 0, y: 0, opacity: 0.6 }}
@@ -46,7 +46,7 @@ export default function StampContainer({
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           />
           <motion.div
-            className="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-[#1F4A3A] opacity-60"
+            className="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-[#7A1B2E] opacity-60"
             aria-hidden="true"
             initial={{ x: -10, y: 10, opacity: 0 }}
             whileInView={{ x: 0, y: 0, opacity: 0.6 }}
@@ -54,7 +54,7 @@ export default function StampContainer({
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           />
           <motion.div
-            className="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-[#1F4A3A] opacity-60"
+            className="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-[#7A1B2E] opacity-60"
             aria-hidden="true"
             initial={{ x: 10, y: 10, opacity: 0 }}
             whileInView={{ x: 0, y: 0, opacity: 0.6 }}
@@ -84,19 +84,19 @@ export default function StampContainer({
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <motion.div 
-                className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#1F4A3A]" 
+                className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#7A1B2E]" 
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.3 }}
               />
               <motion.div 
-                className="w-2 h-2 rotate-45 bg-[#1F4A3A] opacity-60"
+                className="w-2 h-2 rotate-45 bg-[#7A1B2E] opacity-60"
                 animate={{ rotate: [45, 225, 45] }}
                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
               />
               <motion.div 
-                className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#1F4A3A]"
+                className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#7A1B2E]"
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
@@ -107,7 +107,7 @@ export default function StampContainer({
             {/* Subtitle */}
             {subtitle && (
               <motion.p 
-                className="font-title text-center text-[11px] tracking-[0.2em] text-[#2C5846] uppercase mb-6"
+                className="font-title text-center text-[11px] tracking-[0.2em] text-[#22335C] uppercase mb-6"
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

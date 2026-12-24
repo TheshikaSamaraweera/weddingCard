@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import EmptyStamp from "./EmptyStamp";
-import { invitationData } from "@/types/invitation";
-import { CalendarDays, Clock, MapPin } from "lucide-react";
+import { invitationData, dateLabel, timeLabel, venueLabel } from "@/types/invitation";
+import { CalendarDays, Clock, MapPin, Phone } from "lucide-react";
 
 // Custom Temple line-art icon
 const TempleIcon = () => (
@@ -30,24 +30,30 @@ export default function WeddingDetailsStamp() {
     {
       icon: CalendarDays,
       label: "Date",
-      value: `${invitationData.day}, ${invitationData.date}`,
+      value: dateLabel(invitationData),
     },
     {
       icon: Clock,
       label: "Time",
-      value: invitationData.time,
+      value: timeLabel(invitationData),
     },
     {
       icon: MapPin,
       label: "Venue",
-      value: `${invitationData.venue}\n${invitationData.venueAddress}`,
+      value: venueLabel(invitationData),
     },
     {
       icon: DressIcon,
       label: "Dress Code",
       value: invitationData.dressCode,
     },
-  ];
+    {
+      icon: Phone,
+      label: "Contact",
+      value: invitationData.phone,
+      href: `tel:${invitationData.phone}`,
+    },
+  ].filter((item) => item.value);
 
   return (
     <section id="wedding-details" className="min-h-screen flex items-center justify-center px-3 py-16">
@@ -66,11 +72,11 @@ export default function WeddingDetailsStamp() {
 
             {/* Header Area */}
             <div className="flex flex-col items-center w-full px-4">
-              <div className="mb-2 text-[#0D2B1F]">
+              <div className="mb-2 text-[#3D0814]">
                 {/* <TempleIcon /> */}
               </div>
               <motion.h2
-                className="font-title text-[22px] text-[#0D2B1F] tracking-widest uppercase font-bold text-center mt-14"
+                className="font-title text-[20px] whitespace-nowrap text-[#3D0814] tracking-wider uppercase font-bold text-center mt-14"
                 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
@@ -87,21 +93,21 @@ export default function WeddingDetailsStamp() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
               >
-                <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-[#0D2B1F]/60" />
+                <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-[#3D0814]/60" />
                 <motion.img
-                  src="/seal1.png"
+                  src="/bg-seal.webp"
                   alt="Seal Ornament"
                   className="w-8 h-8 object-contain opacity-85 gentle-rotate"
                 />
-                <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-[#0D2B1F]/60" />
+                <div className="h-[1px] w-16 bg-gradient-to-l from-transparent to-[#3D0814]/60" />
               </motion.div>
 
-              <h3 className="font-title text-[15px] text-[#0D2B1F] tracking-widest uppercase font-bold mb-4">
+              <h3 className="font-title text-[15px] text-[#3D0814] tracking-widest uppercase font-bold mb-4">
                 THE CEREMONY
               </h3>
 
               {/* Details List */}
-              <div className="w-full space-y-4 px-2 pl-12">
+              <div className="w-full space-y-4 pl-6">
                 {details.map((item, index) => {
                   const Icon = item.icon;
                   return (
@@ -118,34 +124,21 @@ export default function WeddingDetailsStamp() {
                         damping: 15,
                       }}
                     >
-                      <div className="mt-1.5 text-[#0D2B1F]">
+                      <div className="mt-1.5 text-[#3D0814]">
                         <Icon size={26} strokeWidth={1.8} />
                       </div>
                       <div>
-                        <p className="font-title text-[16px] text-[#0D2B1F] font-bold tracking-wide">
+                        <p className="font-title text-[16px] text-[#3D0814] font-bold tracking-wide">
                           {item.label}
                         </p>
-                        <p className="font-body text-[14.5px] text-[#1A3B2E] mt-0.5 leading-snug whitespace-pre-line">
-                          {item.value}
+                        <p className="font-body text-[14.5px] text-[#3A1A1E] mt-0.5 leading-snug whitespace-pre-line">
+                          {item.href ? <a href={item.href}>{item.value}</a> : item.value}
                         </p>
                       </div>
                     </motion.div>
                   );
                 })}
               </div>
-            </div>
-
-            {/* Bottom Graphic - home2 */}
-            <div className="w-full flex justify-center mt-4 relative z-20">
-              <motion.img
-                initial={{ opacity: 0, y: 30, scale: 0.9, filter: "blur(6px)" }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-                src="/home2.png"
-                alt="Manora Heritage"
-                className="w-full max-w-[230px] object-contain drop-shadow-md"
-              />
             </div>
 
           </div>

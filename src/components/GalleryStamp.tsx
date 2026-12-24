@@ -5,10 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import StampContainer from "./StampContainer";
 
 const photos = [
-  { src: "/couple.png", rotation: -3 },
-  { src: "/couple.png", rotation: 2 },
-  { src: "/couple.png", rotation: -1 },
-  { src: "/couple.png", rotation: 3 },
+  { src: "/bg-couple.webp", rotation: -3 },
+  { src: "/bg-couple.webp", rotation: 2 },
+  { src: "/bg-couple.webp", rotation: -1 },
+  { src: "/bg-couple.webp", rotation: 3 },
 ];
 
 export default function GalleryStamp() {
@@ -41,7 +41,7 @@ export default function GalleryStamp() {
               <div className="polaroid-tape" aria-hidden="true" />
 
               {/* Photo */}
-              <div className="aspect-square overflow-hidden bg-[#EBE9D1]">
+              <div className="aspect-square overflow-hidden bg-[#F3E6CC]">
                 <img
                   src={photo.src}
                   alt={`Moment ${index + 1}`}

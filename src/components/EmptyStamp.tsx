@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import { invitationData, postmarkText } from "@/types/invitation";
 
 interface EmptyStampProps {
   children: ReactNode;
@@ -17,7 +18,7 @@ export default function EmptyStamp({
     <div className={`relative w-full max-w-[410px] mx-auto min-h-[500px] flex flex-col items-center justify-start p-10 ${className}`}>
       {/* Background Image Template */}
       <img 
-        src="/Empty_stamp.png" 
+        src="/bg-stamp.webp" 
         alt="Stamp Background" 
         className="absolute inset-0 w-full h-full object-fill z-0 drop-shadow-xl" 
       />
@@ -40,7 +41,7 @@ export default function EmptyStamp({
             </defs>
             <text fontSize="7.5" fontWeight="bold" fill="currentColor" letterSpacing="1.5">
               <textPath href="#textPath" startOffset="50%" textAnchor="middle">
-                MUDITHA & MAHELI • 24.08.2025 •
+                {postmarkText(invitationData)}
               </textPath>
             </text>
           </svg>

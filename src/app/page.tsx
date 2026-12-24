@@ -6,12 +6,10 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import Envelope from "@/components/Envelope";
 import StampNavigation from "@/components/StampNavigation";
 import WeddingDetailsStamp from "@/components/WeddingDetailsStamp";
-import StoryStamp from "@/components/StoryStamp";
 import ReceptionStamp from "@/components/ReceptionStamp";
 import ThankYouStamp from "@/components/ThankYouStamp";
-import BlessingSeal from "@/components/BlessingSeal";
 import MusicPlayer from "@/components/MusicPlayer";
-import { invitationData } from "@/types/invitation";
+import { invitationData, dateLabel, timeLabel, venueLabel } from "@/types/invitation";
 import EmptyStamp from "@/components/EmptyStamp";
 
 // Floating particle component
@@ -110,7 +108,7 @@ function InvitationContent() {
             key="welcome"
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8 }}
-            className="fixed inset-0 z-[200] bg-[#0D2B1F] flex flex-col items-center justify-center text-center px-4"
+            className="fixed inset-0 z-[200] bg-[#3D0814] flex flex-col items-center justify-center text-center px-4"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -121,7 +119,7 @@ function InvitationContent() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.7, ease: "easeOut" }}
-                className="font-title text-[13px] tracking-[0.3em] text-[#EBE9D1]/70 uppercase mb-4 font-bold"
+                className="font-title text-[13px] tracking-[0.3em] text-[#F3E6CC]/70 uppercase mb-4 font-bold"
               >
                 We joyfully invite
               </motion.p>
@@ -130,7 +128,7 @@ function InvitationContent() {
                 initial={{ opacity: 0, y: 20, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className="font-title text-[38px] text-[#C3A261] leading-tight tracking-wide drop-shadow-lg font-extrabold"
+                className="font-title text-[38px] text-[#C9A24F] leading-tight tracking-wide drop-shadow-lg font-extrabold"
               >
                 {guestName ? guestName : "You"}
               </motion.h2>
@@ -139,14 +137,14 @@ function InvitationContent() {
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ delay: 0.9, duration: 0.6, ease: "easeOut" }}
-                className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#EBE9D1]/50 to-transparent mt-4 mb-3 mx-auto"
+                className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#F3E6CC]/50 to-transparent mt-4 mb-3 mx-auto"
               />
 
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.2, duration: 0.6 }}
-                className="font-title text-[10px] tracking-[0.25em] text-[#EBE9D1]/50 uppercase mb-12"
+                className="font-title text-[10px] tracking-[0.25em] text-[#F3E6CC]/50 uppercase mb-12"
               >
                 To our special day
               </motion.p>
@@ -158,7 +156,7 @@ function InvitationContent() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setEntered(true)}
-                className="px-8 py-3 bg-transparent border border-[#C3A261] text-[#C3A261] font-title text-[12px] tracking-[0.2em] uppercase font-bold rounded-full transition-colors hover:bg-[#C3A261]/10 shadow-[0_0_15px_rgba(195,162,97,0.2)]"
+                className="px-8 py-3 bg-transparent border border-[#C9A24F] text-[#C9A24F] font-title text-[12px] tracking-[0.2em] uppercase font-bold rounded-full transition-colors hover:bg-[#C9A24F]/10 shadow-[0_0_15px_rgba(195,162,97,0.2)]"
               >
                 Tap to Open
               </motion.button>
@@ -198,47 +196,45 @@ function InvitationContent() {
               >
                 <EmptyStamp showPostmark={true} className="h-[620px]">
                   <motion.div
-                    className="flex flex-col items-center justify-center w-full relative z-[1] pt-6 pb-2 px-2"
+                    className="flex flex-col items-center justify-center w-full relative z-[1] pt-[72px] px-2"
                     variants={staggerContainer}
                     initial="hidden"
                     animate="visible"
                   >
-                    {/* Top lotus ornament */}
-                    <motion.div className="mx-auto text-[#1F4A3A] mb-5" variants={scaleIn}>
-                      <svg width="40" height="30" viewBox="0 0 40 30" fill="currentColor">
-                        <path d="M20,0 Q25,15 35,20 Q25,20 20,30 Q15,20 5,20 Q15,15 20,0 Z" />
-                        <circle cx="20" cy="15" r="2" fill="#D2E6DB" />
-                      </svg>
-                    </motion.div>
-
                     <motion.p
-                      className="font-title text-[9px] tracking-[0.2em] text-[#1F4A3A] font-bold uppercase mb-4"
+                      className="font-title text-[9px] tracking-[0.2em] text-[#7A1B2E] font-bold uppercase mb-3"
                       variants={textRevealUp}
                     >
                       Together with their families
                     </motion.p>
 
                     <motion.h1
-                      className="font-title text-[44px] text-[#0D2B1F] leading-none tracking-wide"
+                      className="font-title text-[38px] text-[#3D0814] leading-none tracking-wide"
                       variants={textRevealUp}
                     >
                       {invitationData.groom}
+                      <span className="block text-[13px] tracking-[0.25em] uppercase text-[#7A1B2E] font-bold mt-1.5 text-center">
+                        {invitationData.groomSurname}
+                      </span>
                     </motion.h1>
                     <motion.p
-                      className="font-title text-[28px] text-[#0D2B1F] leading-none my-1"
+                      className="font-title text-[24px] text-[#3D0814] leading-none my-1"
                       variants={textRevealUp}
                     >
                       &amp;
                     </motion.p>
                     <motion.h1
-                      className="font-title text-[44px] text-[#0D2B1F] leading-none tracking-wide mb-6"
+                      className="font-title text-[38px] text-[#3D0814] leading-none tracking-wide mb-4"
                       variants={textRevealUp}
                     >
                       {invitationData.bride}
+                      <span className="block text-[13px] tracking-[0.25em] uppercase text-[#7A1B2E] font-bold mt-1.5 text-center">
+                        {invitationData.brideSurname}
+                      </span>
                     </motion.h1>
 
                     <motion.p
-                      className="font-title text-[10px] tracking-[0.15em] text-[#1F4A3A] uppercase font-bold leading-relaxed mb-4 text-center"
+                      className="font-title text-[10px] tracking-[0.15em] text-[#7A1B2E] uppercase font-bold leading-relaxed mb-4 text-center"
                       variants={textRevealUp}
                     >
                       Joyfully invite you to<br />celebrate our wedding
@@ -248,44 +244,43 @@ function InvitationContent() {
                       className="flex items-center justify-center gap-2 mb-4 w-full px-8"
                       variants={lineGrow}
                     >
-                      <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#1F4A3A]/60" />
+                      <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#7A1B2E]/60" />
                       <motion.div
-                        className="w-2 h-2 rotate-45 border border-[#1F4A3A]/60"
+                        className="w-2 h-2 rotate-45 border border-[#7A1B2E]/60"
                         animate={{ rotate: [45, 225, 45] }}
                         transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
                       />
-                      <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#1F4A3A]/60" />
+                      <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#7A1B2E]/60" />
                     </motion.div>
 
                     <motion.p
-                      className="font-title text-[11px] tracking-[0.15em] text-[#0D2B1F] uppercase font-bold mb-2"
+                      className="font-title text-[11px] tracking-[0.15em] text-[#3D0814] uppercase font-bold mb-2"
                       variants={textRevealUp}
                     >
-                      {invitationData.day} | {invitationData.date}
+                      {dateLabel(invitationData)}
                     </motion.p>
                     <motion.p
-                      className="font-title text-[11px] tracking-[0.15em] text-[#0D2B1F] uppercase font-bold mb-4"
+                      className="font-title text-[11px] tracking-[0.15em] text-[#3D0814] uppercase font-bold mb-4"
                       variants={textRevealUp}
                     >
-                      At {invitationData.time}
+                      {timeLabel(invitationData)}
                     </motion.p>
 
                     <motion.p
-                      className="font-title text-[10px] tracking-[0.12em] text-[#1F4A3A] font-bold uppercase leading-relaxed text-center mb-6"
+                      className="font-title text-[10px] tracking-[0.12em] text-[#7A1B2E] font-bold uppercase leading-relaxed text-center whitespace-pre-line"
                       variants={textRevealUp}
                     >
-                      {invitationData.venue}<br />
-                      {invitationData.venueAddress}
+                      {venueLabel(invitationData)}
                     </motion.p>
 
                     <motion.div
-                      className="w-full flex justify-center mt-3 relative z-20"
+                      className="w-full flex justify-center mt-2 relative z-20"
                       variants={scaleIn}
                     >
                       <img
-                        src="/home1.png"
-                        alt="Manora Heritage"
-                        className="w-full max-w-[230px] object-contain"
+                        src="/bg-couple.webp"
+                        alt={`${invitationData.groom} and ${invitationData.bride}`}
+                        className="h-[108px] w-auto object-contain"
                       />
                     </motion.div>
                   </motion.div>
@@ -321,16 +316,10 @@ function InvitationContent() {
             {/* Wedding Details - Screen 4 */}
             <WeddingDetailsStamp />
 
-            {/* Our Story - Screen 5 */}
-            <StoryStamp />
-
-            {/* Reception & RSVP - Screen 6 */}
+            {/* Reception & RSVP - Screen 5 */}
             <ReceptionStamp />
 
-            {/* Final Seal - Screen 8 */}
-            <BlessingSeal />
-
-            {/* Thank You - Screen 9 */}
+            {/* Thank You - Screen 6 */}
             <ThankYouStamp />
 
             {/* Developer Credit - Fixed on all pages */}
@@ -348,7 +337,7 @@ function InvitationContent() {
 
 export default function Home() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#0D2B1F]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#3D0814]" />}>
       <InvitationContent />
     </Suspense>
   );

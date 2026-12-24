@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import EmptyStamp from "./EmptyStamp";
+import { invitationData } from "@/types/invitation";
 
 export default function ThankYouStamp() {
   return (
@@ -18,7 +19,7 @@ export default function ThankYouStamp() {
             {/* Text Section */}
             <div className="flex flex-col items-center px-6">
               <motion.h2
-                className="font-title text-2xl tracking-[0.15em] text-[#1F4A3A] uppercase mt-4 mb-6 font-bold"
+                className="font-title text-2xl tracking-[0.15em] text-[#7A1B2E] uppercase mt-4 mb-6 font-bold"
                 initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
@@ -27,7 +28,7 @@ export default function ThankYouStamp() {
                 Thank You
               </motion.h2>
 
-              <div className="text-center space-y-4 font-body text-[14px] text-[#1A3B2E] tracking-wide">
+              <div className="text-center space-y-4 font-body text-[14px] text-[#3A1A1E] tracking-wide">
                 <motion.p
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -68,16 +69,16 @@ export default function ThankYouStamp() {
             </div>
 
             {/* Couple Illustration */}
-            <div className="flex justify-center items-end w-[45%] relative">
+            <div className="flex justify-center items-end w-[40%] relative">
               <motion.img
                 initial={{ opacity: 0, y: 30, scale: 0.9, filter: "blur(8px)" }}
                 whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-                src="/couple.png"
-                alt="Muditha and Maheli"
+                src="/bg-couple.webp"
+                alt={`${invitationData.groom} and ${invitationData.bride}`}
                 className="w-full max-w-[320px] object-contain relative z-20"
-                style={{ marginBottom: "-10px" }}
+                style={{ marginBottom: "4px" }}
               />
             </div>
             
@@ -89,8 +90,8 @@ export default function ThankYouStamp() {
               transition={{ duration: 1, delay: 1 }}
               className="absolute -bottom-10 left-0 w-full text-center pb-4"
             >
-              <div className="inline-block px-4 py-1.5 rounded-full bg-[#0D2B1F]/10 border border-[#0D2B1F]/20 backdrop-blur-sm">
-                <p className="font-title text-[9px] tracking-[0.25em] uppercase text-[#0D2B1F] font-bold">
+              <div className="inline-block px-3 py-1 rounded-full whitespace-nowrap bg-[#3D0814]/10 border border-[#3D0814]/20 backdrop-blur-sm">
+                <p className="font-title text-[8px] tracking-[0.1em] uppercase text-[#3D0814] font-bold">
                   Developed by DemoCode <span className="opacity-60 mx-1">|</span> 0713621414
                 </p>
               </div>
