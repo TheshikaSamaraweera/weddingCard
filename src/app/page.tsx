@@ -108,7 +108,7 @@ function InvitationContent() {
             key="welcome"
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8 }}
-            className="fixed inset-0 z-[200] bg-[#3D0814] flex flex-col items-center justify-center text-center px-4"
+            className="fixed inset-0 z-[200] floral-bg flex flex-col items-center justify-center text-center px-4"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -144,7 +144,7 @@ function InvitationContent() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.2, duration: 0.6 }}
-                className="font-title text-[10px] tracking-[0.25em] text-[#F3E6CC]/50 uppercase mb-12"
+                className="font-title text-[10px] tracking-[0.25em] text-[#F3E6CC]/80 uppercase mb-12"
               >
                 To our special day
               </motion.p>

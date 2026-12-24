@@ -25,16 +25,25 @@ html {
 }
 
 body {
-  background-image: url('/bg-background.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-color: var(--deep-bg);
   color: var(--brown);
   overflow-x: hidden;
   font-family: var(--font-cormorant), 'Cormorant Garamond', serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* A fixed layer, because iOS Safari ignores background-attachment: fixed */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+body::before,
+.floral-bg {
+  background: var(--deep-bg) url('/bg-floral.jpg') center / cover no-repeat;
 }
 
 /* ---- Typography ---- */

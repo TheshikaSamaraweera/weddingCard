@@ -15,7 +15,7 @@ export default function Envelope({ onOpen, guestName }: EnvelopeProps) {
   const [phase, setPhase] = useState<Phase>("intro");
   const openVideoRef = useRef<HTMLVideoElement>(null);
 
-  const handleSwipeUp = () => {
+  const openEnvelope = () => {
     if (phase === "waiting") {
       setPhase("opening");
       if (openVideoRef.current) {
@@ -37,9 +37,10 @@ export default function Envelope({ onOpen, guestName }: EnvelopeProps) {
       // We use onPanEnd to detect a swipe without physically moving the container
       onPanEnd={(e, info) => {
         if (info.offset.y < -50) {
-          handleSwipeUp();
+          openEnvelope();
         }
       }}
+      onClick={openEnvelope}
       className="min-h-screen flex flex-col items-center justify-center bg-[#3D0814] select-none relative overflow-hidden touch-none"
     >
       <div className="w-full h-full absolute inset-0 flex items-center justify-center max-w-[430px] mx-auto">
@@ -74,24 +75,34 @@ export default function Envelope({ onOpen, guestName }: EnvelopeProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="absolute bottom-28 left-0 right-0 text-center z-30"
+              className="absolute inset-x-0 bottom-0 z-30 flex justify-center pt-32 pb-24 bg-gradient-to-t from-[#2B0610] via-[#2B0610]/75 to-transparent"
             >
-              <motion.div
+              {/* The click bubbles to the container, so tapping anywhere works too */}
+              <motion.button
+                type="button"
                 animate={{ y: [0, -10, 0] }}
                 transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+                className="flex flex-col items-center cursor-pointer"
               >
                 <ChevronUp
-                  size={36}
-                  className="mx-auto text-white opacity-80 drop-shadow-md"
+                  size={44}
+                  strokeWidth={3}
+                  className="text-[#E8CF9A] -mb-7 opacity-60"
                   aria-hidden="true"
                 />
-                <p className="font-body text-xl mt-2 text-white drop-shadow-md tracking-wide">
+                <ChevronUp
+                  size={44}
+                  strokeWidth={3}
+                  className="text-[#E8CF9A] mb-1"
+                  aria-hidden="true"
+                />
+                <span className="px-9 py-4 rounded-full bg-gradient-to-b from-[#F6E3B4] to-[#C9A24F] border-2 border-[#FBF1DC] text-[#3D0814] font-title font-bold text-[16px] tracking-[0.12em] uppercase shadow-[0_0_30px_rgba(232,207,154,0.6)]">
                   Swipe up to open
-                </p>
-                <p className="font-title tracking-[0.25em] text-[11px] text-white/80 mt-1 uppercase drop-shadow-md">
-                  Our Invitation
-                </p>
-              </motion.div>
+                </span>
+                <span className="font-body text-[17px] font-semibold mt-3 text-[#FBF1DC]">
+                  or tap anywhere
+                </span>
+              </motion.button>
             </motion.div>
           )}
         </AnimatePresence>
