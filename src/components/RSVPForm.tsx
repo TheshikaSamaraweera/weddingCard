@@ -76,10 +76,14 @@ export default function RSVPForm() {
             ],
           }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex items-center justify-center gap-2 w-full min-h-[52px] px-2 rounded-xl border border-[#C9A24F] bg-[#5A0F1F] text-[#FBF1DC] font-title text-[11px] min-[380px]:text-[12px] font-bold tracking-wide min-[380px]:tracking-wider uppercase whitespace-nowrap cursor-pointer"
+          className="flex items-center justify-center gap-3 w-full min-h-[60px] px-2 rounded-xl border border-[#C9A24F] bg-[#5A0F1F] text-[#FBF1DC] font-title text-[11px] min-[380px]:text-[12px] font-bold tracking-wide min-[380px]:tracking-wider uppercase whitespace-nowrap cursor-pointer"
         >
           <Heart size={18} className="shrink-0 fill-current" aria-hidden="true" />
-          Confirm my attendance
+          <span className="leading-snug">
+            Click here to
+            <br />
+            confirm my attendance
+          </span>
         </motion.button>
       )}
 
