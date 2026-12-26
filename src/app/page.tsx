@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
+import { preload } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import Envelope from "@/components/Envelope";
@@ -11,6 +12,7 @@ import ThankYouStamp from "@/components/ThankYouStamp";
 import MusicPlayer from "@/components/MusicPlayer";
 import { invitationData, dateLabel, timeLabel, venueLabel } from "@/types/invitation";
 import EmptyStamp from "@/components/EmptyStamp";
+import ScrollHint from "@/components/ScrollHint";
 
 // Floating particle component
 function FloatingParticles() {
@@ -286,29 +288,9 @@ function InvitationContent() {
                   </motion.div>
                 </EmptyStamp>
               </motion.div>
-
-              {/* Scroll indicator */}
-              <motion.div
-                className="absolute bottom-6 left-1/2 -translate-x-1/2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2 }}
-              >
-                <div className="scroll-hint flex flex-col items-center gap-1">
-                  <span className="font-title text-[8px] tracking-widest text-white/60 uppercase">Scroll</span>
-                  <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5">
-                    <rect x="4" y="1" width="8" height="14" rx="4" />
-                    <motion.circle
-                      cx="8" cy="6" r="1.5"
-                      fill="rgba(255,255,255,0.6)"
-                      animate={{ cy: [6, 10, 6] }}
-                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                    <path d="M4 18 L8 22 L12 18" />
-                  </svg>
-                </div>
-              </motion.div>
             </section>
+
+            <ScrollHint targetId="menu" />
 
             {/* Stamp Navigation - Screen 3 */}
             <StampNavigation />
@@ -336,6 +318,12 @@ function InvitationContent() {
 }
 
 export default function Home() {
+  // Fetched up front so the cards are complete the moment the envelope opens
+  preload("/bg-stamp.webp", { as: "image", fetchPriority: "high" });
+  preload("/bg-couple.webp", { as: "image" });
+  preload("/bg-envelope.webp", { as: "image" });
+  preload("/bg-seal.webp", { as: "image" });
+
   return (
     <Suspense fallback={<div className="min-h-screen bg-[#3D0814]" />}>
       <InvitationContent />

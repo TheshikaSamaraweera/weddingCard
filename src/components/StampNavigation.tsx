@@ -44,7 +44,7 @@ export default function StampNavigation() {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center px-4 py-16 relative overflow-hidden">
+    <section id="menu" className="min-h-screen flex items-center justify-center px-4 py-16 relative overflow-hidden">
       {/* Elegant Side Borders using SVG */}
       <div className="absolute left-0 top-0 bottom-0 w-24 pointer-events-none opacity-20">
         <svg className="w-full h-full text-[#E8CF9A]" preserveAspectRatio="none" viewBox="0 0 100 1000">

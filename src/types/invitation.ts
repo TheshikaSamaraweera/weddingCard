@@ -30,7 +30,7 @@ export const invitationData: InvitationDetails = {
   date: "2027-01-30",
   startTime: "18:30",
   endTime: "22:30",
-  venue: "Srimali Grand Meridian Hotel",
+  venue: "Sirimali Grand Meridian Hotel",
   venueAddress: "Narammala",
   mapUrl: "",
   dressCode: "",
